@@ -24,6 +24,30 @@
           "value": "给出同时规避这两种模式的水平序列的精确计数。结合规避 021 的水平序列已有的卡特兰数计数，可解决论文中长度三模式对分类尚待判定的等价关系。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one forces [0]; lengths one and two admit no triple. The positive-length generating function has zero constant term, and the target starts at n=1.",
+        "correspondence": {
+          "conclusion": "The cardinal equals Catalan n at every positive n. The right-hand series is the Catalan series with its constant term removed.",
+          "correspondence": "Paper positions translate to zero-based list positions by subtracting one. Both positive-degree coefficient families agree exactly when the series agree, and their constant terms both vanish.",
+          "definitions": "The first section defines levels by equal adjacent entries, level sequences by a zero initial entry and a prefix bound, and containment by order-isomorphic subsequences. Frozen Lean encodes these on lists of natural numbers.",
+          "hypotheses": "For every positive length, the counted objects satisfy the initial and prefix conditions and exclude each of the two ordered triple patterns.",
+          "reviewer": "site-review-794N8eILcoeroM8f2PKXH2UE-RUPhXfTf25DFczKbls",
+          "scope": "The target covers original Problem 1 at all lengths. The two directions on patterns of length four in §6 have their own statements. The fixed Trureturing theorem supplies the later positive answer to Problem 1.",
+          "source_statement": "The journal version of Toufik Mansour’s article, §4, p. 11, Problem 1, asks for the displayed ordinary generating-function identity for level sequences avoiding 101 and 102. Section 6, p. 12 records that it remains open in that version."
+        },
+        "dependencies": "The target uses list operations, natural comparisons, set cardinality and Mathlib Catalan numbers. The standard Catalan generating function connects the frozen target to the journal’s statement.",
+        "domains": "Natural numbers encode the positive length and nonnegative letters. Ordered subsequence indices are bounded by the list length. The generating function is an identity of formal power series over the rationals.",
+        "evidence": {
+          "audit_sha256": "17266bc62cae5703b86d106fa18bbc4f9e2ff848fc08819535fb92d93865be04",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c840d32f9d838a6649681dce1bd955c575384f1a03acba69aa8d475b77557ad9"
+        },
+        "nonvacuity": "At every positive length the all-zero list satisfies every constraint. The prefix bound also bounds each entry by its zero-based index, so the sets counted are finite.",
+        "preparer": "site-publication-93e4921802e69279ffbcf739b231ad54929d06d1",
+        "reviewer": "site-review-794N8eILcoeroM8f2PKXH2UE-RUPhXfTf25DFczKbls",
+        "source_sha256": "c4d84f49dd2fb5e854f3d7ba858e29d3822a305de91a3354e4e02ffdbce1388b",
+        "target_digest": "f6f636154108e3511ffc008dc11becebf13dd8b0fa2bfab79a60aec426131365"
+      },
       "source": {
         "authors": [
           "Toufik Mansour"
@@ -34,7 +58,7 @@
         "revision": "93e4921802e69279ffbcf739b231ad54929d06d1",
         "sha256": "c4d84f49dd2fb5e854f3d7ba858e29d3822a305de91a3354e4e02ffdbce1388b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6f636154108e3511ffc008dc11becebf13dd8b0fa2bfab79a60aec426131365"
     }
   }
