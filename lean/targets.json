@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-202423-0B6C-MansourLevelSequenceCatalanEnumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a_n$ be the number of length-$n$ level sequences avoiding both patterns 101 and 102. Prove the ordinary generating function identity posed in Problem 1.\n$$F_{\\{101,102\\}}(x)=\\sum_{n\\ge 1}a_n x^n=\\frac{1-\\sqrt{1-4x}}{2x}-1.$$\nInterpret the square root as the formal power series with constant term $1$. Equivalently, prove that for every $n\\ge 1$, the count is the $n$th Catalan number.\n$$a_n=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+          "title": "Mansour’s Problem 1 on Catalan enumeration of level sequences avoiding 101 and 102",
+          "value": "Determines the exact enumeration of this pair of forbidden patterns. Together with the Catalan count already known for 021-avoiding level sequences, it settles the remaining comparison in the paper’s classification of pairs of length-three patterns."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，设 $a_n$ 为长度为 $n$、同时规避模式 101 和 102 的水平序列的数量。证明问题 1 提出的普通生成函数恒等式。\n$$F_{\\{101,102\\}}(x)=\\sum_{n\\ge 1}a_n x^n=\\frac{1-\\sqrt{1-4x}}{2x}-1.$$\n平方根取常数项为 $1$ 的形式幂级数。等价地，证明对每个 $n\\ge 1$，其计数等于第 $n$ 个卡特兰数。\n$$a_n=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+          "title": "Mansour 问题 1 关于规避模式 101 和 102 的水平序列的卡特兰数计数",
+          "value": "给出同时规避这两种模式的水平序列的精确计数。结合规避 021 的水平序列已有的卡特兰数计数，可解决论文中长度三模式对分类尚待判定的等价关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Toufik Mansour"
+        ],
+        "locator": "Toufik Mansour, Wilf Classes for Level Sequences Avoiding Patterns of Length Three, Mathematics 14(11), article 1983, published 4 June 2026. DOI 10.3390/math14111983. Section 4, Problem 1, p. 11.",
+        "path": "README.md",
+        "prior_credit": "Toufik Mansour posed the generating function identity in Problem 1. Trureturing proved the equivalent Catalan enumeration for every positive length in LevelSequenceCatalan.result.",
+        "revision": "93e4921802e69279ffbcf739b231ad54929d06d1",
+        "sha256": "c4d84f49dd2fb5e854f3d7ba858e29d3822a305de91a3354e4e02ffdbce1388b"
+      },
+      "state": "preparing",
+      "target_digest": "f6f636154108e3511ffc008dc11becebf13dd8b0fa2bfab79a60aec426131365"
+    }
+  }
 }
