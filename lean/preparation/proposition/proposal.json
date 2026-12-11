@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite sequence $u=(u_1,\\ldots,u_m)$ of nonnegative integers, define its number of levels by\n$$\\operatorname{lev}(u)=\\bigl|\\{j:1\\le j<m,\\ u_j=u_{j+1}\\}\\bigr|.$$",
+      "id": "adjacent-levels",
+      "lean_fragment": "def MansourLevelSequence.lev (e : List ℕ) : ℕ :=\n  ((e.zip e.tail).filter fun q => q.1 = q.2).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, a level sequence of length $n$ is a sequence $w=(w_1,\\ldots,w_n)$ of nonnegative integers satisfying $w_1=0$ and\n$$w_i\\le 1+\\operatorname{lev}(w_1,\\ldots,w_{i-1})\\qquad (2\\le i\\le n).$$",
+      "id": "level-sequence-prefix-bound",
+      "lean_fragment": "def MansourLevelSequence.IsLevel (e : List ℕ) : Prop :=\n  ∀ i < e.length, e.getD i 0 ≤\n    if i = 0 then 0 else 1 + MansourLevelSequence.lev (e.take i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It avoids 101 if there are no indices $1\\le i<j<k\\le n$ with $w_j<w_i=w_k$",
+      "id": "avoidance-101",
+      "lean_fragment": "def MansourLevelSequence.Contains101 (e : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j < k ∧ k < e.length ∧\n    e.getD j 0 < e.getD i 0 ∧ e.getD k 0 = e.getD i 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and avoids 102 if there are no such indices with $w_j<w_i<w_k$.",
+      "id": "avoidance-102",
+      "lean_fragment": "def MansourLevelSequence.Contains102 (e : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j < k ∧ k < e.length ∧\n    e.getD j 0 < e.getD i 0 ∧ e.getD i 0 < e.getD k 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a_n$ be the number of length-$n$ level sequences avoiding both patterns 101 and 102.",
+      "id": "simultaneous-avoidance-count",
+      "lean_fragment": "def MansourLevelSequence.avoiders (n : ℕ) : Set (List ℕ) :=\n  {e | e.length = n ∧ MansourLevelSequence.IsLevel e ∧\n    ¬ MansourLevelSequence.Contains101 e ∧ ¬ MansourLevelSequence.Contains102 e}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interpret the square root as the formal power series with constant term $1$. Equivalently, prove that for every $n\\ge 1$, the count is the $n$th Catalan number.\n$$a_n=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+      "id": "catalan-coefficients",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (MansourLevelSequence.avoiders n).ncard = catalan n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a_n$ be the number of length-$n$ level sequences avoiding both patterns 101 and 102. Prove the ordinary generating function identity posed in Problem 1.\n$$F_{\\{101,102\\}}(x)=\\sum_{n\\ge 1}a_n x^n=\\frac{1-\\sqrt{1-4x}}{2x}-1.$$\nInterpret the square root as the formal power series with constant term $1$. Equivalently, prove that for every $n\\ge 1$, the count is the $n$th Catalan number.",
+      "id": "generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (MansourLevelSequence.avoiders n).ncard = catalan n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93e4921802e69279ffbcf739b231ad54929d06d1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the complete identity as the Catalan cardinality of the simultaneous avoiders at every positive length. The paper’s convention and the subtraction of the constant Catalan term account for degree zero.",
+      "credit": "Toufik Mansour posed Problem 1 in his 4 June 2026 article. The article credits David Callan for introducing level sequences and cites his separate Catalan enumeration for avoiding 021. Trureturing’s LevelSequenceCatalan.result gives the later proof for avoiding 101 and 102 together.",
+      "motivation": "The generating function determines whether this pair of forbidden patterns belongs to the Catalan class in Mansour’s classification of length-three pattern pairs.",
+      "statement": "For each integer $n\\ge 1$, let $a_n$ be the number of length-$n$ level sequences avoiding both patterns 101 and 102. Prove the ordinary generating function identity posed in Problem 1.\n$$F_{\\{101,102\\}}(x)=\\sum_{n\\ge 1}a_n x^n=\\frac{1-\\sqrt{1-4x}}{2x}-1.$$\nInterpret the square root as the formal power series with constant term $1$. Equivalently, prove that for every $n\\ge 1$, the count is the $n$th Catalan number.\n$$a_n=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+      "title": "Mansour’s Problem 1 on Catalan enumeration of level sequences avoiding 101 and 102"
+    },
+    "zh": {
+      "contribution": "Lean 以逐系数形式固定完整恒等式。它断言每个正整数长度下，同时规避两种模式的水平序列数等于同下标的卡特兰数。减去常数项后，生成函数与原文从长度一开始的约定一致。",
+      "credit": "Toufik Mansour 在 2026 年 6 月 4 日发表的原文中提出问题 1。原文将水平序列的引入归功于 David Callan，并引述他对规避 021 的另一项卡特兰数计数。Trureturing 的 LevelSequenceCatalan.result 随后证明了同时规避 101 和 102 的计数。",
+      "motivation": "这条生成函数恒等式决定了同时规避 101 和 102 的水平序列是否归入 Mansour 对长度三模式对分类中的卡特兰数类。",
+      "statement": "对每个整数 $n\\ge 1$，设 $a_n$ 为长度为 $n$、同时规避模式 101 和 102 的水平序列的数量。证明问题 1 提出的普通生成函数恒等式。\n$$F_{\\{101,102\\}}(x)=\\sum_{n\\ge 1}a_n x^n=\\frac{1-\\sqrt{1-4x}}{2x}-1.$$\n平方根取常数项为 $1$ 的形式幂级数。等价地，证明对每个 $n\\ge 1$，其计数等于第 $n$ 个卡特兰数。\n$$a_n=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+      "title": "Mansour 问题 1 关于规避模式 101 和 102 的水平序列的卡特兰数计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-202423-0B6C-MansourLevelSequenceCatalanEnumeration",
+  "review_scope": {
+    "boundary_cases": "Length one forces [0]; lengths one and two admit no triple. The positive-length generating function has zero constant term, and the target starts at n=1.",
+    "correspondence": {
+      "conclusion": "The cardinal equals Catalan n at every positive n. The right-hand series is the Catalan series with its constant term removed.",
+      "correspondence": "Paper positions translate to zero-based list positions by subtracting one. Both positive-degree coefficient families agree exactly when the series agree, and their constant terms both vanish.",
+      "definitions": "The first section defines levels by equal adjacent entries, level sequences by a zero initial entry and a prefix bound, and containment by order-isomorphic subsequences. Frozen Lean encodes these on lists of natural numbers.",
+      "hypotheses": "For every positive length, the counted objects satisfy the initial and prefix conditions and exclude each of the two ordered triple patterns.",
+      "reviewer": "site-review-794N8eILcoeroM8f2PKXH2UE-RUPhXfTf25DFczKbls",
+      "scope": "The target covers original Problem 1 at all lengths. The two directions on patterns of length four in §6 have their own statements. The fixed Trureturing theorem supplies the later positive answer to Problem 1.",
+      "source_statement": "The journal version of Toufik Mansour’s article, §4, p. 11, Problem 1, asks for the displayed ordinary generating-function identity for level sequences avoiding 101 and 102. Section 6, p. 12 records that it remains open in that version."
+    },
+    "dependencies": "The target uses list operations, natural comparisons, set cardinality and Mathlib Catalan numbers. The standard Catalan generating function connects the frozen target to the journal’s statement.",
+    "domains": "Natural numbers encode the positive length and nonnegative letters. Ordered subsequence indices are bounded by the list length. The generating function is an identity of formal power series over the rationals.",
+    "nonvacuity": "At every positive length the all-zero list satisfies every constraint. The prefix bound also bounds each entry by its zero-based index, so the sets counted are finite.",
+    "preparer": "site-publication-93e4921802e69279ffbcf739b231ad54929d06d1",
+    "reviewer": "site-review-794N8eILcoeroM8f2PKXH2UE-RUPhXfTf25DFczKbls",
+    "source_sha256": "c4d84f49dd2fb5e854f3d7ba858e29d3822a305de91a3354e4e02ffdbce1388b",
+    "target_digest": "f6f636154108e3511ffc008dc11becebf13dd8b0fa2bfab79a60aec426131365"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Toufik Mansour"
+    ],
+    "locator": "Toufik Mansour, Wilf Classes for Level Sequences Avoiding Patterns of Length Three, Mathematics 14(11), article 1983, published 4 June 2026. DOI 10.3390/math14111983. Section 4, Problem 1, p. 11.",
+    "path": "README.md",
+    "prior_credit": "Toufik Mansour posed the generating function identity in Problem 1. Trureturing proved the equivalent Catalan enumeration for every positive length in LevelSequenceCatalan.result.",
+    "revision": "93e4921802e69279ffbcf739b231ad54929d06d1",
+    "sha256": "c4d84f49dd2fb5e854f3d7ba858e29d3822a305de91a3354e4e02ffdbce1388b"
+  },
+  "source_digest": "c4d84f49dd2fb5e854f3d7ba858e29d3822a305de91a3354e4e02ffdbce1388b",
+  "sources": {
+    "README.md": {
+      "sha256": "c4d84f49dd2fb5e854f3d7ba858e29d3822a305de91a3354e4e02ffdbce1388b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\nimport Mathlib.Combinatorics.Enumerative.Catalan.Basic\n\n/-- The number of equal adjacent pairs in a list. -/\ndef MansourLevelSequence.lev (e : List ℕ) : ℕ :=\n  ((e.zip e.tail).filter fun q => q.1 = q.2).length\n\n/-- A level sequence, with zero-based positions. -/\ndef MansourLevelSequence.IsLevel (e : List ℕ) : Prop :=\n  ∀ i < e.length, e.getD i 0 ≤\n    if i = 0 then 0 else 1 + MansourLevelSequence.lev (e.take i)\n\n/-- An occurrence of the pattern 101. -/\ndef MansourLevelSequence.Contains101 (e : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j < k ∧ k < e.length ∧\n    e.getD j 0 < e.getD i 0 ∧ e.getD k 0 = e.getD i 0\n\n/-- An occurrence of the pattern 102. -/\ndef MansourLevelSequence.Contains102 (e : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j < k ∧ k < e.length ∧\n    e.getD j 0 < e.getD i 0 ∧ e.getD i 0 < e.getD k 0\n\n/-- Length-n level sequences avoiding both patterns. -/\ndef MansourLevelSequence.avoiders (n : ℕ) : Set (List ℕ) :=\n  {e | e.length = n ∧ MansourLevelSequence.IsLevel e ∧\n    ¬ MansourLevelSequence.Contains101 e ∧ ¬ MansourLevelSequence.Contains102 e}\n\n/-- Mansour, Problem 1, in its coefficientwise form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (MansourLevelSequence.avoiders n).ncard = catalan n\n",
+    "state": "preparing",
+    "target_digest": "f6f636154108e3511ffc008dc11becebf13dd8b0fa2bfab79a60aec426131365"
+  },
+  "target_id": "proposition"
+}

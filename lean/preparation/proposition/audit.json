@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list and a singleton produce no pairs and therefore have level count zero.",
+      "clause": "adjacent-levels",
+      "conclusion": "The length of the filtered list equals the number of indices j with equal neighbouring entries.",
+      "definitions": "The aligned pairs of e.zip e.tail are exactly (e[j], e[j+1]); the equality filter retains one pair per level.",
+      "dependencies": "List.tail, List.zip, filtering by equality and List.length implement this count directly.",
+      "hypotheses": "The list entries are natural numbers, and the successor bound comes from the length of the shorter list in zip.",
+      "nonvacuity": "The list [0, 0] has one equal adjacent pair, so its level count is one.",
+      "quantifiers": "The definition applies to each finite list and uses each adjacent position whose successor is in the list.",
+      "scope_and_credit": "This is Mansour’s use of levels in §1, p. 1. His paper credits Callan with introducing level sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the only check is that the entry is zero. The target imposes positive length before using the definition.",
+      "clause": "level-sequence-prefix-bound",
+      "conclusion": "The list starts with zero, and every subsequent entry is at most one plus the number of levels in its preceding prefix.",
+      "definitions": "The first-index branch bounds a natural number by zero. At subsequent indices e.take i is exactly the preceding prefix.",
+      "dependencies": "The prefix bound uses the frozen lev definition. The index guard ensures getD reads a valid entry.",
+      "hypotheses": "For a list of positive length, index zero is in range and the remaining indices correspond to positions 2 through n.",
+      "nonvacuity": "An all-zero list of every positive length satisfies the first-entry condition and every prefix bound.",
+      "quantifiers": "IsLevel checks every natural index i strictly below e.length, corresponding to paper position i+1.",
+      "scope_and_credit": "Both constraints are the level-sequence definition in Mansour’s §1, p. 1, expressed with zero-based indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no triples at lengths one and two, so each list of either length satisfies this avoidance condition.",
+      "clause": "avoidance-101",
+      "conclusion": "Negating Contains101 excludes precisely the subsequences whose first and last letters tie above the middle letter.",
+      "definitions": "Contains101 reads the three subsequence positions and tests e[j] < e[i] together with e[k] = e[i].",
+      "dependencies": "The guards establish valid getD accesses. The avoiders definition supplies the negation of Contains101.",
+      "hypotheses": "Avoidance requires the negation of that existential. The two strict index comparisons allow gaps.",
+      "nonvacuity": "The level sequence [0, 1, 0, 1] contains 101 at zero-based indices 1, 2 and 3. All-zero lists avoid it.",
+      "quantifiers": "A witness consists of three natural indices with i < j < k < e.length, so all three accesses are in range.",
+      "scope_and_credit": "This specializes Mansour’s order-isomorphic subsequence definition in §1 to the first pattern named in §4, Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No three indices fit at lengths one and two. Ties fail at least one strict comparison of a 102 occurrence.",
+      "clause": "avoidance-102",
+      "conclusion": "Negating Contains102 excludes exactly the subsequences with the middle entry lowest and the last entry highest.",
+      "definitions": "Contains102 tests e[j] < e[i] < e[k], which orders the three entries with ranks one, zero and two.",
+      "dependencies": "The guards establish valid getD accesses. The avoiders definition conjoins the negation of Contains102.",
+      "hypotheses": "Avoidance requires the negation of that existential, using the index domain specified in the preceding sentence.",
+      "nonvacuity": "The level sequence [0, 0, 1, 0, 2] contains 102 at positions 3, 4 and 5 in one-based numbering.",
+      "quantifiers": "The same three strictly increasing natural indices lie within a single list and represent a subsequence.",
+      "scope_and_credit": "This specializes Mansour’s §1 subsequence definition to the second pattern in §4, Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each entry at zero-based position i is at most i by the prefix bound, hence all entries are below n and the set is finite.",
+      "clause": "simultaneous-avoidance-count",
+      "conclusion": "Taking ncard gives the number of lists that meet all four conjuncts, which is the coefficient a_n.",
+      "definitions": "The set predicate conjoins the length equality, IsLevel, and the two separate negated containment predicates.",
+      "dependencies": "Set.ncard reads the finite set cardinality. Finiteness follows from the position bounds on natural entries.",
+      "hypotheses": "Each list must satisfy both avoidance conditions together with the level bound at every valid position.",
+      "nonvacuity": "The all-zero list witnesses membership for every positive n. At n=1 the set consists of [0].",
+      "quantifiers": "For each positive n the set ranges over all finite lists of natural numbers and fixes their length to n.",
+      "scope_and_credit": "This set is LS_n(101,102) in the notation of §1, with the exact pair from Mansour’s §4, Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first asserted equality is at n=1 and gives one. The ordinary series in the question has zero constant term.",
+      "clause": "catalan-coefficients",
+      "conclusion": "The positive-direction equality says that the count at each such length equals the Catalan number of the same index.",
+      "definitions": "The Lean term catalan n is the Mathlib Catalan number with index n, corresponding to binom(2n,n)/(n+1).",
+      "dependencies": "The target imports the Mathlib set cardinality and Catalan definitions. The later upstream proof supplies the equality.",
+      "hypotheses": "The length guard is the sole hypothesis of the universal proposition. The counted lists satisfy the avoiders predicate.",
+      "nonvacuity": "The lengths one and two give one and two lists respectively. The claim ranges over all positive lengths.",
+      "quantifiers": "The theorem quantifies over every natural n with 1 ≤ n, exactly the positive integers in the frozen manuscript.",
+      "scope_and_credit": "The coefficient expression is the equivalent form of Mansour’s original identity and uses the Catalan normalization given in §4, p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtraction cancels the constant term. The first positive coefficient is C_1=1, corresponding to the list [0].",
+      "clause": "generating-function",
+      "conclusion": "The quotient has coefficients C_n including C_0=1. Subtracting one gives the positive-degree series in §4, Problem 1.",
+      "definitions": "The square root is formal with constant coefficient one. The numerator is divisible by x and the quotient is the standard Catalan series.",
+      "dependencies": "The standard Catalan generating-function identity gives the coefficientwise correspondence with Mathlib catalan.",
+      "hypotheses": "The coefficient of degree n counts the simultaneously avoiding level sequences as defined by the frozen predicates.",
+      "nonvacuity": "There is one level sequence at length one, and the all-zero list gives a counted object at every positive degree.",
+      "quantifiers": "Series equality fixes every coefficient. The summation in §2 starts at n=1 and agrees with the range of the Lean assertion.",
+      "scope_and_credit": "Mansour poses this equality in §4, p. 11, and leaves it open in §6, p. 12. Trureturing later proves its coefficientwise form.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c840d32f9d838a6649681dce1bd955c575384f1a03acba69aa8d475b77557ad9",
+  "repository": "lean4human/L4H-20261210-202423-0B6C-MansourLevelSequenceCatalanEnumeration",
+  "reviewer_operation": "site-review-794N8eILcoeroM8f2PKXH2UE-RUPhXfTf25DFczKbls",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Mansour’s §1 fixes the alphabet, level statistic, prefix bounds and order-isomorphic subsequences. Section 2 starts the ordinary series at length one, and §4, Problem 1 states one full equality for the pair 101 and 102. The frozen target covers each defining condition and every coefficient of positive degree. The specified square-root branch gives the Catalan series, and subtracting one fixes the degree zero coefficient. Equation (8) and the computations through degree fifteen are partial source evidence. Section 6 explicitly keeps Problem 1 open in the journal version. The later Trureturing declaration concerns the same unrestricted Catalan count. The research directions in §6 on length-four patterns concern separate questions.",
+  "source_digest": "c4d84f49dd2fb5e854f3d7ba858e29d3822a305de91a3354e4e02ffdbce1388b",
+  "target_id": "proposition"
+}
